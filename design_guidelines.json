@@ -1,0 +1,130 @@
+{
+  "identity": {
+    "persona": "E1",
+    "mission": "Create a 'Cinematic Control Room' for streaming. A fusion of high-end fintech dashboards (density, precision) and immersive cinema (mood, lighting).",
+    "principles": [
+      "Fusion: Fintech Data Density x Cinematic Immersion",
+      "Emotion: The UI should feel like a dark theater",
+      "Content is King: UI recedes, content pops",
+      "Negative Space: Use black void as a canvas",
+      "Contrast: Neon accents against deep void backgrounds"
+    ]
+  },
+  "design_system": {
+    "colors": {
+      "palette_name": "Midnight Neon",
+      "background": {
+        "default": "#050505",
+        "paper": "#0A0A0A",
+        "subtle": "#121212"
+      },
+      "primary": {
+        "default": "#7c3aed",
+        "hover": "#6d28d9",
+        "foreground": "#ffffff"
+      },
+      "accent": {
+        "cyan": "#06b6d4",
+        "pink": "#ec4899",
+        "amber": "#f59e0b"
+      },
+      "text": {
+        "primary": "#fafafa",
+        "secondary": "#a1a1aa",
+        "muted": "#52525b"
+      },
+      "border": {
+        "default": "#27272a",
+        "active": "#3f3f46"
+      }
+    },
+    "typography": {
+      "font_family": {
+        "heading": "Outfit, sans-serif",
+        "body": "Manrope, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tighter",
+        "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+        "h3": "text-2xl font-medium",
+        "body": "text-base leading-relaxed text-zinc-300",
+        "caption": "text-xs uppercase tracking-widest text-zinc-500"
+      },
+      "import_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Outfit:wght@400;600;800&display=swap"
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-12 md:gap-24",
+      "grid_gap": "gap-6"
+    },
+    "radius": {
+      "default": "rounded-xl",
+      "card": "rounded-2xl",
+      "button": "rounded-full"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-primary/90 shadow-[0_0_20px_rgba(124,58,237,0.3)] transition-all duration-300 hover:scale-105",
+      "secondary": "bg-white/10 backdrop-blur-md border border-white/10 text-white hover:bg-white/20",
+      "ghost": "hover:bg-white/5 text-zinc-400 hover:text-white"
+    },
+    "cards": {
+      "movie_poster": "relative aspect-[2/3] overflow-hidden rounded-xl border border-white/5 bg-zinc-900/50 transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:shadow-2xl group",
+      "glass_panel": "bg-black/40 backdrop-blur-xl border border-white/10 shadow-2xl"
+    },
+    "inputs": {
+      "default": "bg-zinc-900/50 border-zinc-800 focus:border-primary focus:ring-primary/20 text-white placeholder:text-zinc-600"
+    },
+    "navigation": {
+      "sidebar": "fixed left-0 top-0 h-full w-20 hover:w-64 bg-black/90 backdrop-blur-xl border-r border-white/5 transition-all duration-300 z-50 flex flex-col py-8",
+      "mobile_nav": "fixed bottom-0 left-0 w-full bg-black/90 backdrop-blur-xl border-t border-white/10 z-50 flex justify-around p-4"
+    }
+  },
+  "layout_strategies": {
+    "home_page": {
+      "hero": "Full-screen immersive parallax slider. Content aligned bottom-left. Gradient overlay from bottom-black to top-transparent.",
+      "sections": "Horizontal scroll for 'Trending', Bento Grid for 'For You' categories."
+    },
+    "platform_hub": {
+      "grid": "Grid of large cards representing each platform (Netflix, Disney+, etc.). Hovering a card expands it to show top 3 shows from that platform."
+    },
+    "detail_view": {
+      "layout": "Two-column layout. Left: Player/Poster. Right: Metadata & Cast. Background is a blurred, darkened version of the poster."
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_backgrounds": [
+        "https://images.unsplash.com/photo-1758404196311-70c62a445e9c?q=85&w=1920&auto=format&fit=crop",
+        "https://images.unsplash.com/flagged/photo-1590342838614-7bd8bafffed5?q=85&w=1920&auto=format&fit=crop"
+      ],
+      "auth_background": "https://images.unsplash.com/photo-1748466694158-3e172aac0968?q=85&w=1920&auto=format&fit=crop",
+      "placeholders": {
+        "movie_poster": "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=85&w=800&auto=format&fit=crop",
+        "user_avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=85&w=200&auto=format&fit=crop"
+      }
+    },
+    "icons": "Use Lucide React (already installed). Use thin stroke width (1.5px) for elegance."
+  },
+  "instructions_to_main_agent": {
+    "setup": [
+      "Install fonts via Google Fonts import in index.css",
+      "Configure tailwind.config.js with the 'Midnight Neon' palette",
+      "Ensure all interactive elements have data-testid attributes"
+    ],
+    "implementation_rules": [
+      "DO NOT use solid white backgrounds anywhere. Use zinc-950 or black.",
+      "Use 'backdrop-blur-xl' for all overlays (modals, sticky headers).",
+      "Implement a 'Spotlight' effect on cards (subtle radial gradient that follows mouse) if possible, or just simple hover glow.",
+      "For the 'Platform' tabs, use the brand colors of the platforms as subtle glows (e.g., Red glow for Netflix tab, Blue for Disney+)."
+    ],
+    "universal_guidelines": [
+      "Avoid 'AI Slop': No generic centered layouts.",
+      "Dark Mode Only: This app does not have a light mode.",
+      "Micro-interactions: Buttons should scale down slightly on click.",
+      "Toast: Use Sonner for all notifications."
+    ]
+  }
+}
